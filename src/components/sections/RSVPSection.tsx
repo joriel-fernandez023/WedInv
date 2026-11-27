@@ -5,7 +5,7 @@ const rsvpUrl =
 export default function RSVPSection() {
   return (
     <section
-      id="rsvp"
+      id="group-rsvp"
       aria-labelledby="rsvp-title"
       className="inv-section w-full"
     >

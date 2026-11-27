@@ -16,6 +16,7 @@ type GroupId = (typeof links)[number]['id']
 
 export default function InvitationHeader() {
   const [active, setActive] = useState<GroupId>('home')
+  const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
     const sections = links
@@ -49,15 +50,19 @@ export default function InvitationHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-gold/25 bg-paper/95 text-wine shadow-[0_12px_34px_-30px_rgba(59,20,20,.65)] backdrop-blur-md">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        <div className="flex h-12 items-center justify-between gap-6 md:h-[4.5rem]">
+        <div className="flex h-14 items-center justify-between gap-4 md:h-[4.5rem]">
+
+          {/* Logo */}
           <a
             href="#group-home"
             aria-label="Ralph and Janice — back to the top"
+            onClick={() => setMenuOpen(false)}
             className="script shrink-0 text-2xl leading-none sm:text-3xl"
           >
             R <span className="text-gold">&amp;</span> J
           </a>
 
+          {/* Desktop Navigation */}
           <nav
             aria-label="Invitation sections"
             className="hidden items-center gap-4 md:flex lg:gap-6"
@@ -74,6 +79,7 @@ export default function InvitationHeader() {
                 }`}
               >
                 {link.label}
+
                 <span
                   aria-hidden="true"
                   className={`absolute inset-x-0 bottom-0 h-px origin-center bg-gold transition-transform duration-300 ${
@@ -84,30 +90,71 @@ export default function InvitationHeader() {
             ))}
           </nav>
 
+          {/* Wedding Date - Desktop */}
           <span className="hidden shrink-0 font-serif text-[0.68rem] uppercase tracking-[0.34em] text-ink-soft lg:block">
             12 · 28 · 2026
           </span>
+
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen(previous => !previous)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-invitation-menu"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="inline-flex items-center gap-2 rounded-full border border-gold/50 px-4 py-2 font-sans text-[0.65rem] uppercase tracking-[0.2em] text-wine transition-colors duration-300 hover:bg-wine hover:text-cream md:hidden"
+          >
+            {menuOpen ? (
+              <>
+                Close
+                <span aria-hidden="true" className="text-sm">×</span>
+              </>
+            ) : (
+              <>
+                Menu
+                <span aria-hidden="true" className="text-sm">☰</span>
+              </>
+            )}
+          </button>
         </div>
 
-        <nav
-          aria-label="Invitation sections"
-          className="flex flex-wrap justify-center gap-1 pb-2.5 md:hidden"
-        >
-          {links.map(link => (
-            <a
-              key={link.id}
-              href={`#group-${link.id}`}
-              aria-current={active === link.id ? 'location' : undefined}
-              className={`shrink-0 rounded-full px-2 py-1 font-sans text-[0.55rem] uppercase tracking-[0.16em] transition-colors duration-300 ${
-                active === link.id
-                  ? 'bg-wine text-cream'
-                  : 'bg-cream/70 text-ink-soft'
-              }`}
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
+        {/* Mobile Dropdown Navigation */}
+        {menuOpen && (
+          <nav
+            id="mobile-invitation-menu"
+            aria-label="Mobile invitation sections"
+            className="border-t border-gold/25 py-3 md:hidden"
+          >
+            <div className="flex flex-col">
+              {links.map(link => (
+                <a
+                  key={link.id}
+                  href={`#group-${link.id}`}
+                  aria-current={active === link.id ? 'location' : undefined}
+                  onClick={() => setMenuOpen(false)}
+                  className={`flex items-center justify-between border-b border-gold/15 px-4 py-3.5 font-sans text-[0.68rem] uppercase tracking-[0.22em] transition-colors duration-300 last:border-b-0 ${
+                    active === link.id
+                      ? 'bg-cream/80 text-wine'
+                      : 'text-ink-soft hover:bg-cream/50 hover:text-wine'
+                  }`}
+                >
+                  <span>{link.label}</span>
+
+                  {active === link.id && (
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rotate-45 bg-gold"
+                    />
+                  )}
+                </a>
+              ))}
+            </div>
+
+            <p className="pt-4 text-center font-serif text-[0.65rem] uppercase tracking-[0.3em] text-ink-soft">
+              12 · 28 · 2026
+            </p>
+          </nav>
+        )}
       </div>
     </header>
   )

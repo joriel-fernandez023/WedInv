@@ -31,12 +31,7 @@ export default function WelcomeSection() {
             our special day through your eyes.
           </p>
         </div>
-
-        <div className="mt-10 flex justify-center">
-          <a href="#rsvp" className="btn">
-            RSVP
-          </a>
-        </div>
+        
       </div>
     </section>
   )

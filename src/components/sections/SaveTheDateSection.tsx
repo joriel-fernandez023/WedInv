@@ -102,9 +102,7 @@ export default function SaveTheDateSection() {
         </p>
 
         <div className="mt-8 flex justify-center">
-          <a href="#group-rsvp" className="btn btn-ghost">
-            Reserve your seat
-          </a>
+          
         </div>
       </div>
     </section>
