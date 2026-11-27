@@ -1,6 +1,31 @@
+
+import { useRef, useState } from 'react'
 import garden from '../../assets/garden.webp'
+import weddingSong from '../../assets/RUELLE - I Get To Love You (Official Music Video).mp3'
 
 export default function Hero() {
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+  const [isPlaying, setIsPlaying] = useState(false)
+
+  const toggleMusic = async () => {
+    const audio = audioRef.current
+
+    if (!audio) return
+
+    if (isPlaying) {
+      audio.pause()
+      setIsPlaying(false)
+      return
+    }
+
+    try {
+      await audio.play()
+      setIsPlaying(true)
+    } catch (error) {
+      console.error('Unable to play wedding music:', error)
+    }
+  }
+
   return (
     <section id="group-home" aria-labelledby="hero-title" className="bg-wine">
       <div className="relative isolate">
@@ -14,6 +39,42 @@ export default function Hero() {
         <h1 id="hero-title" className="sr-only">
           The wedding of Ralph and Janice — December 28, 2026
         </h1>
+
+        {/* Music Player - Bottom Right Corner */}
+        <button
+          type="button"
+          onClick={toggleMusic}
+          aria-label={isPlaying ? 'Pause wedding music' : 'Play wedding music'}
+          aria-pressed={isPlaying}
+          className="
+  absolute bottom-4 right-4 z-10
+  inline-flex items-center gap-2
+  rounded-full border border-[#e8dfd1]
+  bg-[#f3eee5]/95 px-4 py-3
+  font-serif text-sm tracking-wide
+  text-[#64252b] shadow-lg backdrop-blur-sm
+  transition-all duration-300
+  hover:-translate-y-1 hover:bg-[#e8dfd1]
+  focus-visible:outline-2
+  focus-visible:outline-offset-4
+  focus-visible:outline-[#64252b]
+  sm:bottom-7 sm:right-7 sm:px-5
+"
+        >
+          <span aria-hidden="true">
+            {isPlaying ? 'Ⅱ' : '▶'}
+          </span>
+          <span>{isPlaying ? 'Pause' : 'Play Music'}</span>
+        </button>
+
+        <audio
+          ref={audioRef}
+          src={weddingSong}
+          loop
+          preload="none"
+          onPause={() => setIsPlaying(false)}
+          onPlay={() => setIsPlaying(true)}
+        />
       </div>
 
       <div className="paper px-6 py-8 text-center sm:py-10">
