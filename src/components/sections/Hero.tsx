@@ -48,23 +48,34 @@ export default function Hero() {
           aria-pressed={isPlaying}
           className="
   absolute bottom-4 right-4 z-10
-  inline-flex items-center gap-2
+  inline-flex h-9 w-9 items-center justify-center
   rounded-full border border-[#e8dfd1]
-  bg-[#f3eee5]/95 px-4 py-3
-  font-serif text-sm tracking-wide
+  bg-[#f3eee5]/95
   text-[#64252b] shadow-lg backdrop-blur-sm
   transition-all duration-300
   hover:-translate-y-1 hover:bg-[#e8dfd1]
   focus-visible:outline-2
   focus-visible:outline-offset-4
   focus-visible:outline-[#64252b]
-  sm:bottom-7 sm:right-7 sm:px-5
+  sm:bottom-7 sm:right-7 sm:h-auto sm:w-auto sm:gap-2 sm:px-5 sm:py-3
+  sm:font-serif sm:text-sm sm:tracking-wide
 "
         >
-          <span aria-hidden="true">
-            {isPlaying ? 'Ⅱ' : '▶'}
+          <span aria-hidden="true" className="grid place-items-center">
+            {isPlaying ? (
+              <svg viewBox="0 0 24 24" className="size-4" fill="currentColor">
+                <rect x="6.5" y="5" width="3.6" height="14" rx="1.2" />
+                <rect x="13.9" y="5" width="3.6" height="14" rx="1.2" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" className="size-4" fill="currentColor">
+                <path d="M8 5.4a.9.9 0 0 1 1.38-.77l10.1 6.6a.9.9 0 0 1 0 1.54l-10.1 6.6A.9.9 0 0 1 8 18.6V5.4Z" />
+              </svg>
+            )}
           </span>
-          <span>{isPlaying ? 'Pause' : 'Play Music'}</span>
+          <span className="hidden sm:inline">
+            {isPlaying ? 'Pause' : 'Play Music'}
+          </span>
         </button>
 
         <audio
