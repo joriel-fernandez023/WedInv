@@ -1,4 +1,5 @@
 import entouragePic from '../../assets/EntouragePic.jpg'
+import Ornament from '../Ornament'
 import SectionHeading from '../SectionHeading'
 
 const principalSponsors = [
@@ -17,11 +18,11 @@ const principalSponsors = [
   [
     'Marites Quesada',
     'Ma Fe Bernesto',
-    'Analiza Lucero',
-    'Rosally Fartisana',
+    'Ms. Analiza Lucero',
+    'Rosalie Fartisana',
     'Mae Valente',
     'Lea Sanao',
-    'Pelegia Villeta',
+    'Pelagia Villeta',
     'Robemie Limsiaco',
     'Verma Joguillon',
     'Jeneve Binaloga',
@@ -32,6 +33,14 @@ const principalSponsors = [
     'Crisaneth Duran',
   ],
 ]
+
+// The principal sponsors are shown in two even columns. Any names beyond the
+// shorter column continue in a centred block underneath.
+const principalColumnCount = principalSponsors[0].length
+const principalColumns = principalSponsors.map(names =>
+  names.slice(0, principalColumnCount),
+)
+const principalTail = principalSponsors[1].slice(principalColumnCount)
 
 function Names({
   names,
@@ -106,11 +115,11 @@ export default function EntourageSection() {
         <div className="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-12">
           <Role
             title="Parents of the Groom"
-            names={['Renestor Flores Sr.', 'Femy Flores']}
+            names={['Mr. Renestor Flores Sr.', 'Mrs. Femy Flores']}
           />
           <Role
             title="Parents of the Bride"
-            names={['Marlo Salan', 'Haydee Salan']}
+            names={['Mr. Marlo Salan', 'Mrs. Haydee Salan']}
           />
         </div>
 
@@ -120,10 +129,19 @@ export default function EntourageSection() {
           </h3>
 
           <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-12">
-            {principalSponsors.map(names => (
+            {principalColumns.map(names => (
               <Names key={names[0]} names={names} />
             ))}
           </div>
+
+          {principalTail.length > 0 && (
+            <div className="mt-10 flex flex-col items-center">
+              <Ornament className="text-gold" />
+              <div className="mt-4 w-full">
+                <Names names={principalTail} />
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="mx-auto mt-16 grid max-w-4xl grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-12">
@@ -167,13 +185,20 @@ export default function EntourageSection() {
               names={['Gerard Brasileño', 'Angelita Brasileño']}
             />
             <Role title="Veil" names={['Norberto Nunay', 'Jeren Nunay']} />
-            <Role title="Cord" names={['Marvin Salan', 'Cecilian Salan']} />
+            <div className="col-span-2">
+              <Role title="Cord" names={['Marvin Salan', 'Cecilian Salan']} />
+            </div>
             <Role
               title="Ring Bearer"
               names={['Christian James Salan']}
             />
             <Role title="Bible Bearer" names={['Xylle Fernando']} />
-            <Role title="Coin Bearer" names={['Carlos Jorge Laganosa']} />
+            <div className="col-span-2">
+              <Role
+                title="Coin Bearer"
+                names={['Carlos Jorge Laganosa']}
+              />
+            </div>
           </div>
         </div>
 
