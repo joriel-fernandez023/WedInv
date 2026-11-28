@@ -115,11 +115,11 @@ export default function EntourageSection() {
         <div className="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-12">
           <Role
             title="Parents of the Groom"
-            names={['Mr. Renestor Flores Sr.', 'Mrs. Femy Flores']}
+            names={['Renestor Flores Sr.', 'Femy Flores']}
           />
           <Role
             title="Parents of the Bride"
-            names={['Mr. Marlo Salan', 'Mrs. Haydee Salan']}
+            names={['Marlo Salan', 'Haydee Salan']}
           />
         </div>
 
