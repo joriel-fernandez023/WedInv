@@ -29,14 +29,14 @@ export default function DressCodeSection() {
 
         <div className="mx-auto mt-12 grid max-w-4xl gap-6 sm:grid-cols-2">
           <article className="border border-gold/30 bg-cream/60 px-6 py-9 text-center">
-            <h3 className="script text-4xl text-wine">Ninong</h3>
+            <h3 className="script text-4xl text-wine">Mr.</h3>
             <p className="mt-3 text-ink">
               We’d love to see you in formal attire.
             </p>
           </article>
 
           <article className="border border-gold/30 bg-cream/60 px-6 py-9 text-center">
-            <h3 className="script text-4xl text-wine">Ninang</h3>
+            <h3 className="script text-4xl text-wine">Mrs.</h3>
             <p className="mt-3 text-ink">
               We invite you to wear a formal gown in any shade from our color
               palette, whether you feel like a soft glow in gold or a bold
