@@ -241,7 +241,7 @@
 .prenup-pair {
   --pair-gap: 11px;
 
-  width: calc(100% + clamp(1rem, 2vw, 1.5rem));
+  width: 100%;
   max-width: 44rem;
   margin-inline: auto;
 
