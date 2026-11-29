@@ -68,8 +68,8 @@ export default function ReminderSection() {
             <h3 className="font-serif text-xl text-wine">Please Arrive Early</h3>
             <p className="mt-3 text-ink">
               The procession will start at exactly{' '}
-              <time dateTime="2026-12-28T10:30:00+08:00" className="font-semibold">
-                10:30 AM
+              <time dateTime="2026-12-28T10:00:00+08:00" className="font-semibold">
+                10:00 AM
               </time>
               , so please arrive on time to allow our coordinators to organize
               and brief the entourage and guests.
