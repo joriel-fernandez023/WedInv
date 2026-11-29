@@ -159,7 +159,7 @@ export default function EntourageSection() {
               'Jenard Brasileño',
               'Andrie Celis',
               'Niko Salan',
-              'Bernard Brasileño Jr.',
+              'Gerard Brasileño Jr.',
             ]}
           />
           <Role
