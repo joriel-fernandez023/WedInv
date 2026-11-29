@@ -17,7 +17,7 @@ const principalSponsors = [
   ],
   [
     'Marites Quesada',
-    'Ma Fe Bernesto',
+    'Maria Fermina Bernesto',
     'Ms. Analiza Lucero',
     'Rosalie Fartisana',
     'Mae Valente',
@@ -158,7 +158,7 @@ export default function EntourageSection() {
               'Jenard Brasileño',
               'Andrie Celis',
               'Niko Salan',
-              'Bernard Brasileño Jr.',
+              'Gerard Brasileño Jr.',
             ]}
           />
           <Role
