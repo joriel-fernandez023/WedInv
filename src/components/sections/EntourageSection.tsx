@@ -19,18 +19,19 @@ const principalSponsors = [
     'Marites Quesada',
     'Maria Fermina Bernesto',
     'Ms. Analiza Lucero',
-    'Rosalie Fartisana',
+    'Rosaliy Fartisana',
     'Mae Valente',
     'Lea Sanao',
     'Pelagia Villeta',
     'Robemie Limsiaco',
-    'Verma Joguillon',
+    'Verma Joguilon',
     'Jeneve Binaloga',
     'Lucia Garcia',
     'Rowena Parcia',
     'Marivic Delos Reyes',
     'Sandra Lucatin',
     'Crisaneth Duran',
+    'Lezel Ruiz'
   ],
 ]
 
@@ -196,7 +197,7 @@ export default function EntourageSection() {
             <div className="col-span-2">
               <Role
                 title="Coin Bearer"
-                names={['Carlos Jorge Laganosa']}
+                names={['Carlos Jorge Lagansoa']}
               />
             </div>
           </div>
