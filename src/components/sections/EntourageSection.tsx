@@ -31,7 +31,9 @@ const principalSponsors = [
     'Marivic Delos Reyes',
     'Sandra Lucatin',
     'Crisaneth Duran',
-    'Lezel Ruiz'
+    'Lezel Ruiz',
+    'Regita Vergara',
+    'Sherly Cayetano'
   ],
 ]
 
