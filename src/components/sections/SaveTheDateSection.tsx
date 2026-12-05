@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import SectionHeading from '../SectionHeading'
 
-const ceremonyTime = Date.parse('2026-12-28T10:00:00+08:00')
+const ceremonyTime = Date.parse('2026-12-28T09:00:00+08:00')
 const units = ['Days', 'Hours', 'Minutes', 'Seconds']
 
 function Countdown() {
@@ -80,7 +80,7 @@ export default function SaveTheDateSection() {
                 28
               </p>
               <p className="font-serif text-base uppercase tracking-[0.3em] text-ink-soft sm:text-lg">
-                10:00 AM
+                9:00 AM
               </p>
             </div>
 
@@ -98,7 +98,7 @@ export default function SaveTheDateSection() {
         <Countdown />
 
         <p className="mt-10 font-serif text-lg italic text-ink-soft">
-          The ceremony begins at ten o’clock in the morning.
+          The ceremony begins at nine o’clock in the morning.
         </p>
 
         <div className="mt-8 flex justify-center">
