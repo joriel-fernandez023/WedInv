@@ -275,7 +275,7 @@ export default function WeddingGallery() {
         />
         <div className="absolute inset-0 bg-wine/70" />
         <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-          <p className="eyebrow text-gold-light">Our Prenup</p>
+          <p className="eyebrow text-gold-light"></p>
           <h2 className="script mt-3 text-[clamp(2.6rem,7vw,5.2rem)] leading-none text-cream">
             Prenup Photos
           </h2>
