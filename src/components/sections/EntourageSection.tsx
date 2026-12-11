@@ -68,7 +68,7 @@ function NameGrid({
 
   return (
     <ul
-      className={`grid grid-cols-2 gap-x-6 gap-y-1 text-center sm:gap-x-12 ${className}`}
+      className={`grid grid-cols-2 items-center gap-x-6 gap-y-1 text-center sm:gap-x-12 ${className}`}
     >
       {Array.from({ length: rows }, (_, index) => (
         <Fragment key={index}>
@@ -91,7 +91,7 @@ function Names({
     <ul
       className={`text-center ${
         columns === 2
-          ? 'mt-3 grid grid-cols-2 gap-x-8 gap-y-1'
+          ? 'mt-3 grid grid-cols-2 items-center gap-x-8 gap-y-1'
           : 'mt-3 space-y-1'
       }`}
     >
@@ -130,7 +130,7 @@ function RolePair({
 }) {
   return (
     <div>
-      <div className="grid grid-cols-2 gap-x-6 text-center sm:gap-x-12">
+      <div className="grid grid-cols-2 items-center gap-x-6 text-center sm:gap-x-12">
         <h3 className={headingClass}>{left.title}</h3>
         <h3 className={headingClass}>{right.title}</h3>
       </div>
