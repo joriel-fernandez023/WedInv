@@ -1,3 +1,5 @@
+import { Fragment } from 'react'
+
 import entouragePic from '../../assets/EntouragePic.jpg'
 import Ornament from '../Ornament'
 import SectionHeading from '../SectionHeading'
@@ -45,6 +47,39 @@ const principalColumns = principalSponsors.map(names =>
 )
 const principalTail = principalSponsors[1].slice(principalColumnCount)
 
+const headingClass =
+  'font-sans text-[0.62rem] font-medium uppercase tracking-[0.32em] text-gold'
+
+const nameClass =
+  'font-serif text-[clamp(1.08rem,1.7vw,1.3rem)] leading-snug text-ink'
+
+// Two lists share a single grid so each name lines up with its counterpart,
+// even when one of them wraps onto an extra line on narrow screens.
+function NameGrid({
+  left,
+  right,
+  className = '',
+}: {
+  left: string[]
+  right: string[]
+  className?: string
+}) {
+  const rows = Math.max(left.length, right.length)
+
+  return (
+    <ul
+      className={`grid grid-cols-2 gap-x-6 gap-y-1 text-center sm:gap-x-12 ${className}`}
+    >
+      {Array.from({ length: rows }, (_, index) => (
+        <Fragment key={index}>
+          <li className={nameClass}>{left[index] ?? ''}</li>
+          <li className={nameClass}>{right[index] ?? ''}</li>
+        </Fragment>
+      ))}
+    </ul>
+  )
+}
+
 function Names({
   names,
   columns = 1,
@@ -61,10 +96,7 @@ function Names({
       }`}
     >
       {names.map(name => (
-        <li
-          key={name}
-          className="font-serif text-[clamp(1.08rem,1.7vw,1.3rem)] leading-snug text-ink"
-        >
+        <li key={name} className={nameClass}>
           {name}
         </li>
       ))}
@@ -83,10 +115,26 @@ function Role({
 }) {
   return (
     <div className="text-center">
-      <h3 className="font-sans text-[0.62rem] font-medium uppercase tracking-[0.32em] text-gold">
-        {title}
-      </h3>
+      <h3 className={headingClass}>{title}</h3>
       <Names names={names} columns={columns} />
+    </div>
+  )
+}
+
+function RolePair({
+  left,
+  right,
+}: {
+  left: { title: string; names: string[] }
+  right: { title: string; names: string[] }
+}) {
+  return (
+    <div>
+      <div className="grid grid-cols-2 gap-x-6 text-center sm:gap-x-12">
+        <h3 className={headingClass}>{left.title}</h3>
+        <h3 className={headingClass}>{right.title}</h3>
+      </div>
+      <NameGrid left={left.names} right={right.names} className="mt-3" />
     </div>
   )
 }
@@ -115,27 +163,27 @@ export default function EntourageSection() {
           </figcaption>
         </figure>
 
-        <div className="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-12">
-          <Role
-            title="Parents of the Groom"
-            names={['Ronestor Flores Sr.', 'Femy Flores']}
-          />
-          <Role
-            title="Parents of the Bride"
-            names={['Marlo Salan', 'Haydee Salan']}
+        <div className="mx-auto mt-14 max-w-4xl">
+          <RolePair
+            left={{
+              title: 'Parents of the Groom',
+              names: ['Ronestor Flores Sr.', 'Femy Flores'],
+            }}
+            right={{
+              title: 'Parents of the Bride',
+              names: ['Marlo Salan', 'Haydee Salan'],
+            }}
           />
         </div>
 
         <div className="mx-auto mt-16 max-w-4xl border-t border-gold/30 pt-12">
-          <h3 className="text-center font-sans text-[0.62rem] font-medium uppercase tracking-[0.32em] text-gold">
-            Principal Sponsors
-          </h3>
+          <h3 className={`text-center ${headingClass}`}>Principal Sponsors</h3>
 
-          <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-12">
-            {principalColumns.map(names => (
-              <Names key={names[0]} names={names} />
-            ))}
-          </div>
+          <NameGrid
+            left={principalColumns[0]}
+            right={principalColumns[1]}
+            className="mt-8"
+          />
 
           {principalTail.length > 0 && (
             <div className="mt-10 flex flex-col items-center">
@@ -147,61 +195,63 @@ export default function EntourageSection() {
           )}
         </div>
 
-        <div className="mx-auto mt-16 grid max-w-4xl grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-12">
-          <Role title="Best Man" names={['John Mark Occianas']} />
-          <Role title="Maid of Honor" names={['Lyneth Negosa']} />
+        <div className="mx-auto mt-16 max-w-4xl">
+          <RolePair
+            left={{ title: 'Best Man', names: ['John Mark Occianas'] }}
+            right={{ title: 'Maid of Honor', names: ['Lyneth Negosa'] }}
+          />
         </div>
 
-        <div className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-12">
-          <Role
-            title="Groomsmen"
-            names={[
-              'Nimar Salan',
-              'Adrian Anthony Celis',
-              'Jenard Brasileño',
-              'Andrie Celis',
-              'Niko Salan',
-              'Gerard Brasileño Jr.',
-            ]}
-          />
-          <Role
-            title="Bridesmaids"
-            names={[
-              'May Salan',
-              'Mia Salan',
-              'Bella Celiz',
-              'Fritz Niña Joy Flores',
-              'Marian Varela',
-              'Hannah Bea Sanao',
-            ]}
+        <div className="mx-auto mt-12 max-w-4xl">
+          <RolePair
+            left={{
+              title: 'Groomsmen',
+              names: [
+                'Nimar Salan',
+                'Adrian Anthony Celis',
+                'Jenard Brasileño',
+                'Andrie Celis',
+                'Niko Salan',
+                'Gerard Brasileño Jr.',
+              ],
+            }}
+            right={{
+              title: 'Bridesmaids',
+              names: [
+                'May Salan',
+                'Mia Salan',
+                'Bella Celiz',
+                'Fritz Niña Joy Flores',
+                'Marian Varela',
+                'Hannah Bea Sanao',
+              ],
+            }}
           />
         </div>
 
         <div className="mx-auto mt-16 max-w-4xl border-t border-gold/30 pt-12">
-          <h3 className="text-center font-sans text-[0.62rem] font-medium uppercase tracking-[0.32em] text-gold">
-            Secondary Sponsors
-          </h3>
+          <h3 className={`text-center ${headingClass}`}>Secondary Sponsors</h3>
 
-          <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-12">
-            <Role
-              title="Candle"
-              names={['Gerard Brasileño', 'Angelita Brasileño']}
+          <div className="mt-8 space-y-10">
+            <RolePair
+              left={{
+                title: 'Candle',
+                names: ['Gerard Brasileño', 'Angelita Brasileño'],
+              }}
+              right={{ title: 'Veil', names: ['Norberto Nunay', 'Jeren Nunay'] }}
             />
-            <Role title="Veil" names={['Norberto Nunay', 'Jeren Nunay']} />
-            <div className="col-span-2">
-              <Role title="Cord" names={['Marvin Salan', 'Cecilian Salan']} />
-            </div>
-            <Role
-              title="Ring Bearer"
-              names={['Christian James Salan']}
+
+            <Role title="Cord" names={['Marvin Salan', 'Cecilian Salan']} />
+
+            <RolePair
+              left={{
+                title: 'Ring Bearer',
+                names: ['Christian James Salan'],
+              }}
+              right={{ title: 'Bible Bearer', names: ['Xylle Fernando'] }}
             />
-            <Role title="Bible Bearer" names={['Xylle Fernando']} />
-            <div className="col-span-2">
-              <Role
-                title="Coin Bearer"
-                names={['Carlos Jorge Lagansoa']}
-              />
-            </div>
+
+            <Role title="Coin Bearer" names={['Carlos Jorge Lagansoa']} />
           </div>
         </div>
 
